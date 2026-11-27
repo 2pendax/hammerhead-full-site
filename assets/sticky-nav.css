@@ -424,16 +424,22 @@ header .nav-phone:focus-visible {
 
 .global-service-map {
   margin: 0;
+  padding: 10px;
+  border: 1px solid #dfe7ef;
+  border-radius: 26px;
+  background: #f8fafc;
+  box-shadow: 0 22px 48px rgb(18 29 51 / 13%);
 }
 
 .global-service-map img {
   display: block;
   width: 100%;
   height: auto;
+  border-radius: 20px;
 }
 
 .global-service-map figcaption {
-  margin: 10px 6px 0;
+  margin: 10px 10px 2px;
   color: #647386;
   font-size: 12px;
   text-align: right;
@@ -918,8 +924,14 @@ header .nav-phone:focus-visible {
   }
 
   .global-service-map {
-    margin-right: -8px;
-    margin-left: -8px;
+    margin-right: -12px;
+    margin-left: -12px;
+    padding: 6px;
+    border-radius: 18px;
+  }
+
+  .global-service-map img {
+    border-radius: 14px;
   }
 
   .global-service-map figcaption {

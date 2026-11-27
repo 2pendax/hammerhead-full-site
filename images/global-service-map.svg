@@ -1,50 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 510" role="img" aria-labelledby="global-map-title global-map-desc">
-  <title id="global-map-title">zhengdarack global service regions</title>
-  <desc id="global-map-desc">A simplified world map with orange markers across the Americas, Europe, Russia, Southeast Asia, Australia, the Arabian region, West Asia and Africa. Markers illustrate major service regions rather than office locations.</desc>
-  <rect width="1000" height="510" rx="24" fill="#f5f7fa"/>
-  <g fill="#d8dee5" stroke="#fff" stroke-width="4" stroke-linejoin="round">
-    <path d="M64 118 105 79l69-29 78 8 54 31 25 43-22 23-48-5-22 21-28 9-14 35-35 12-20-22-24-5-18-28-33-13Z"/>
-    <path d="m191 232 45 18 33 42-5 47-23 46-11 64-27-20-12-51-29-37 2-48-20-33Z"/>
-    <path d="m401 91 43-30 47 11 21 28-10 28-38 3-20-18-31 10-23-13Z"/>
-    <path d="m424 151 56-19 46 24 35 55-5 56-33 24-22 77-35 24-30-34 9-57-27-33-13-68Z"/>
-    <path d="m501 98 58-50 99-15 118 19 92 44 38 57-36 23-54-4-39 20-43-9-32 26-52-3-34-33-59-7-30-34Z"/>
-    <path d="m639 210 43-12 37 19 18 31-22 20-28-10-22 19-26-21Z"/>
-    <path d="m738 248 30-18 27 19-13 28-31 2Z"/>
-    <path d="m788 246 31-21 30 21-11 37-28 3Z"/>
-    <path d="m840 344 56-17 42 33-6 45-46 25-51-28Z"/>
-    <path d="m938 418 22 11-8 24-24 5-8-17Z"/>
-    <path d="m350 62 26-37 29 12-10 47Z"/>
+  <title id="global-map-title">zhengdarack global service network</title>
+  <desc id="global-map-desc">A stylized world map showing zhengdarack headquarters in Jinan, China, with service routes and regional markers across the Americas, Europe, Africa, West Asia, Southeast Asia and Australia.</desc>
+  <defs>
+    <linearGradient id="map-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111d34"/><stop offset="1" stop-color="#223653"/></linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe5ef"/><stop offset="1" stop-color="#aebdca"/></linearGradient>
+    <radialGradient id="hq-glow"><stop offset="0" stop-color="#ff8a48" stop-opacity=".55"/><stop offset="1" stop-color="#f36b21" stop-opacity="0"/></radialGradient>
+    <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#07101e" flood-opacity=".35"/></filter>
+    <filter id="dot-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="card-clip"><rect x="10" y="10" width="980" height="490" rx="26"/></clipPath>
+  </defs>
+  <rect x="10" y="10" width="980" height="490" rx="26" fill="url(#map-bg)" filter="url(#soft-shadow)"/>
+  <g clip-path="url(#card-clip)" opacity=".16" fill="none" stroke="#b7c8d9" stroke-width="1">
+    <path d="M0 112h1000M0 204h1000M0 296h1000M0 388h1000M140 0v510M300 0v510M460 0v510M620 0v510M780 0v510M940 0v510"/>
+    <ellipse cx="500" cy="255" rx="448" ry="176"/><ellipse cx="500" cy="255" rx="448" ry="92"/>
   </g>
-  <g fill="#f36b21" stroke="#fff" stroke-width="4">
-    <circle cx="110" cy="153" r="10"><title>Western North America</title></circle>
-    <circle cx="167" cy="127" r="10"><title>Central North America</title></circle>
-    <circle cx="233" cy="138" r="10"><title>Eastern North America</title></circle>
-    <circle cx="218" cy="274" r="10"><title>South America</title></circle>
-    <circle cx="230" cy="356" r="10"><title>Southern South America</title></circle>
-    <circle cx="444" cy="107" r="10"><title>Western Europe</title></circle>
-    <circle cx="472" cy="94" r="10"><title>Central Europe</title></circle>
-    <circle cx="495" cy="119" r="10"><title>Southern Europe</title></circle>
-    <circle cx="531" cy="99" r="10"><title>Eastern Europe</title></circle>
-    <circle cx="624" cy="86" r="10"><title>Russia</title></circle>
-    <circle cx="694" cy="103" r="10"><title>Russia and Central Asia</title></circle>
-    <circle cx="562" cy="177" r="10"><title>West Asia</title></circle>
-    <circle cx="602" cy="210" r="10"><title>Arabian Region</title></circle>
-    <circle cx="474" cy="217" r="10"><title>North Africa</title></circle>
-    <circle cx="500" cy="283" r="10"><title>East Africa</title></circle>
-    <circle cx="470" cy="347" r="10"><title>Southern Africa</title></circle>
-    <circle cx="430" cy="273" r="10"><title>West Africa</title></circle>
-    <circle cx="760" cy="228" r="10"><title>Vietnam and Thailand</title></circle>
-    <circle cx="793" cy="260" r="10"><title>Malaysia and Singapore</title></circle>
-    <circle cx="820" cy="282" r="10"><title>Indonesia</title></circle>
-    <circle cx="837" cy="227" r="10"><title>Philippines</title></circle>
-    <circle cx="865" cy="369" r="10"><title>Western Australia</title></circle>
-    <circle cx="910" cy="390" r="10"><title>Eastern Australia</title></circle>
+  <g fill="url(#land)" stroke="#f7fafc" stroke-width="3" stroke-linejoin="round" opacity=".96">
+    <path d="M69 112 111 82l54-20 58 4 37 21 28 34-14 27-35 7-21 20-33 6-15 28-31 8-17-19-25-5-15-25-26-11Z"/>
+    <path d="m167 228 30-17 42 17 25 35-5 43-20 40-8 66-20 39-18-41-5-43-28-34 4-42-14-31Z"/>
+    <path d="m330 75 18-35 28 9-6 38-22 8Z"/>
+    <path d="m389 91 38-28 41 7 20 25-11 23-34 4-17-13-30 11-19-13Z"/>
+    <path d="m410 145 47-20 43 20 35 46 1 57-25 28-17 67-34 35-28-31 4-48-25-34-14-65Z"/>
+    <path d="m472 103 57-51 87-18 112 13 100 33 63 48 32 43-25 24-48-4-45 17-34-11-34 24-45-5-32-28-51 2-40-30-49-4-24-31Z"/>
+    <path d="m608 205 38-14 36 16 21 28-18 25-27-8-20 19-29-18Z"/><path d="m701 240 24-16 23 18-11 28-27-2Z"/>
+    <path d="m752 237 26-18 25 19-9 34-25 4Z"/><path d="m810 332 52-20 50 25 13 42-36 34-53 2-35-32Z"/><path d="m920 419 24 8-5 24-22 9-11-17Z"/>
+  </g>
+  <g fill="none" stroke="#f36b21" stroke-width="2" stroke-linecap="round" opacity=".48" stroke-dasharray="4 7">
+    <path d="M713 176Q570 25 435 101M713 176Q420-22 227 129M713 176Q384 98 112 148M713 176Q468 207 212 287M713 176Q571 188 482 238M713 176Q709 244 775 267M713 176Q824 233 875 369"/>
+  </g>
+  <g fill="#f36b21" stroke="#fff" stroke-width="3" filter="url(#dot-glow)">
+    <circle cx="105" cy="148" r="7"><title>Western North America</title></circle><circle cx="168" cy="122" r="7"><title>Central North America</title></circle><circle cx="231" cy="132" r="7"><title>Eastern North America</title></circle>
+    <circle cx="208" cy="276" r="7"><title>Northern South America</title></circle><circle cx="221" cy="360" r="7"><title>Southern South America</title></circle>
+    <circle cx="421" cy="103" r="7"><title>Western Europe</title></circle><circle cx="452" cy="91" r="7"><title>Central Europe</title></circle><circle cx="479" cy="113" r="7"><title>Southern Europe</title></circle><circle cx="511" cy="96" r="7"><title>Eastern Europe</title></circle>
+    <circle cx="583" cy="80" r="7"><title>Russia</title></circle><circle cx="650" cy="94" r="7"><title>Central Asia</title></circle><circle cx="546" cy="175" r="7"><title>West Asia</title></circle><circle cx="593" cy="208" r="7"><title>Arabian Region</title></circle>
+    <circle cx="458" cy="205" r="7"><title>North Africa</title></circle><circle cx="487" cy="275" r="7"><title>East Africa</title></circle><circle cx="458" cy="338" r="7"><title>Southern Africa</title></circle><circle cx="423" cy="265" r="7"><title>West Africa</title></circle>
+    <circle cx="733" cy="230" r="7"><title>Mainland Southeast Asia</title></circle><circle cx="773" cy="260" r="7"><title>Malaysia and Singapore</title></circle><circle cx="804" cy="283" r="7"><title>Indonesia</title></circle><circle cx="813" cy="225" r="7"><title>Philippines</title></circle>
+    <circle cx="847" cy="358" r="7"><title>Western Australia</title></circle><circle cx="895" cy="381" r="7"><title>Eastern Australia</title></circle>
   </g>
   <g aria-label="Headquarters in Jinan, China">
-    <circle cx="725" cy="181" r="18" fill="#fff" stroke="#f36b21" stroke-width="5"/>
-    <circle cx="725" cy="181" r="8" fill="#f36b21"/>
-    <path d="M739 177h40" stroke="#f36b21" stroke-width="3"/>
-    <rect x="778" y="160" width="128" height="35" rx="17.5" fill="#172238"/>
-    <text x="842" y="183" fill="#fff" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle">HQ · Jinan, China</text>
+    <circle cx="713" cy="176" r="40" fill="url(#hq-glow)"/><circle cx="713" cy="176" r="16" fill="#172238" stroke="#fff" stroke-width="3"/><circle cx="713" cy="176" r="8" fill="#f36b21"/>
+    <path d="M729 176h24" stroke="#fff" stroke-width="2"/><rect x="752" y="155" width="155" height="42" rx="21" fill="#fff" filter="url(#soft-shadow)"/>
+    <text x="770" y="172" fill="#f36b21" font-family="Arial,sans-serif" font-size="10" font-weight="800" letter-spacing="1">HEADQUARTERS</text><text x="770" y="188" fill="#172238" font-family="Arial,sans-serif" font-size="14" font-weight="700">Jinan, China</text>
   </g>
+  <g font-family="Arial,sans-serif"><rect x="42" y="427" width="220" height="45" rx="10" fill="#0b1528" fill-opacity=".78" stroke="#fff" stroke-opacity=".13"/><circle cx="62" cy="449" r="6" fill="#f36b21" stroke="#fff" stroke-width="2"/><text x="78" y="454" fill="#e5edf5" font-size="13">Major service regions</text></g>
 </svg>
