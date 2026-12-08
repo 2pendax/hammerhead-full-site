@@ -1,0 +1,12 @@
+.site-header .locale-menu {position:relative;flex:none;color:white;font:inherit}
+.site-header .locale-menu summary {cursor:pointer;min-height:40px;display:flex;align-items:center;gap:.35em;padding-inline:.55em}
+.site-header .locale-menu summary::after {content:"\25BE";color:#ffab70}
+.site-header .locale-menu summary::-webkit-details-marker {display:none}
+.site-header .locale-menu > div {position:absolute;z-index:100;inset-inline-end:0;top:100%;min-width:10rem;padding:.3rem;background:#fff;border:1px solid #d5dfeb;border-radius:.5rem;box-shadow:0 6px 18px #15244030}
+.site-header .locale-menu > div a {display:block;color:#172840;background:#fff;padding:.55rem .8rem;text-decoration:none;line-height:1.4}
+.site-header .locale-menu > div a:hover,.site-header .locale-menu a[aria-current] {color:#903900;background:#fff1e4}
+.site-header .locale-menu :focus-visible {outline:2px solid #eb8335;outline-offset:2px}
+html[dir=rtl] body {text-align:start}
+html[dir=rtl] a[href^="tel:"],html[dir=rtl] a[href^="mailto:"] {direction:ltr;unicode-bidi:isolate}
+@media(max-width:800px){.site-header .global-nav,.site-header .global-nav nav {flex-wrap:wrap;height:auto;overflow:visible}.site-header .global-nav nav {max-width:100%;gap:.45rem}.site-header .locale-menu > div {inset-inline-end:0}}
+
