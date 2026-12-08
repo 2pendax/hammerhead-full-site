@@ -10,3 +10,4 @@ html[dir=rtl] body {text-align:start}
 html[dir=rtl] a[href^="tel:"],html[dir=rtl] a[href^="mailto:"] {direction:ltr;unicode-bidi:isolate}
 @media(max-width:800px){.site-header .global-nav,.site-header .global-nav nav {flex-wrap:wrap;height:auto;overflow:visible}.site-header .global-nav nav {max-width:100%;gap:.45rem}.site-header .locale-menu > div {inset-inline-end:0}}
 
+@media(max-width:800px){.site-header .global-nav nav{position:relative}.site-header .global-nav .locale-menu{position:static}}
