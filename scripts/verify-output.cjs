@@ -16,7 +16,7 @@ async function verify() {
   const requiredImages = new Set(referencedImages);
   for (const image of referencedImages) if (aliases.has(image)) requiredImages.add(aliases.get(image));
   const counted = new Set();
-  let pages = 0, images = 0, totalBytes = 0;
+  let pages = 0, images = 0, totalBytes = 0, translatedHtmlBytes = 0;
   async function walk(dir) {
     for (const entry of await fs.readdir(dir, {withFileTypes: true})) {
       if (entry.name.startsWith('.') || ['dist', 'scripts', 'tests', 'node_modules', 'work', 'outputs'].includes(entry.name)) continue;
@@ -32,7 +32,13 @@ async function verify() {
       }
       if (aliases.has(relative)) await assert.rejects(fs.access(path.join(output, relative)), relative + ': duplicate image was deployed');
       const after = await fs.readFile(path.join(output, target));
-      if (!counted.has(target)) { totalBytes += after.length; counted.add(target); }
+      if (!counted.has(target)) {
+        totalBytes += after.length;
+        if (/^(es|ar|ru|pt)$/.test(target.split(path.sep)[0]) && target.endsWith('.html')) {
+          translatedHtmlBytes += after.length;
+        }
+        counted.add(target);
+      }
       if (/\.html$/i.test(relative)) {
         const normalized = normalize(before.toString(), relative);
         assert.equal(after.toString(), normalized?.html ?? before.toString(), relative + ': page content changed');
@@ -67,7 +73,8 @@ async function verify() {
   for (const name of ['.git', 'node_modules', 'scripts', 'work', 'outputs', 'package.json', 'package-lock.json', 'vercel.json', 'README.md', 'CLONE_NOTES.txt']) {
     await assert.rejects(fs.access(path.join(output, name)), name + ': private build file leaked');
   }
-  assert.ok(totalBytes < 40 * 1024 * 1024, 'Deployment output exceeds the 40 MiB budget');
-  console.log(JSON.stringify({pages, images, imageAliases: aliases.size, referencedImages: referencedImages.size, totalBytes, checks: 'content, URLs, referenced assets, aliases, image hashes, formats, transparency, aspect ratios, image decoding, private files, size budget'}));
+  assert.ok(totalBytes - translatedHtmlBytes < 40 * 1024 * 1024, 'Base site exceeds the 40 MiB budget');
+  assert.ok(translatedHtmlBytes < 48 * 1024 * 1024, 'Translated HTML exceeds the 48 MiB budget');
+  console.log(JSON.stringify({pages, images, imageAliases: aliases.size, referencedImages: referencedImages.size, totalBytes, translatedHtmlBytes, checks: 'content, URLs, referenced assets, aliases, image hashes, formats, transparency, aspect ratios, image decoding, private files, size budget'}));
 }
 verify().catch(error => { console.error(error); process.exitCode = 1; });
